@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+
+    <div class="app-container">
+        <aside class="form-panel">
+            <div class="form-header">
+                <h2>Invoice Details</h2>
+                <div class="header-actions">
+                    <button class="btn btn-outline" id="newBtn">New Invoice</button>
+                    <button class="btn btn-primary" id="printBtn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                        Download PDF
+                    </button>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>Your Details</h3>
+                <div class="form-group">
+                    <label>Logo</label>
+                    <input type="file" id="logoInput" accept="image/*">
+                </div>
+                <div class="form-group">
+                    <label>Business Name</label>
+                    <input type="text" id="businessName" placeholder="e.g. Acme Corp" data-sync="businessName">
+                </div>
+                <div class="form-group">
+                    <label>Business Details / Address</label>
+                    <textarea id="businessDetails" rows="2" placeholder="123 Main St, City, Country" data-sync="businessDetails"></textarea>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>Client Details</h3>
+                <div class="form-group">
+                    <label>Client Name</label>
+                    <input type="text" id="clientName" placeholder="e.g. Wayne Enterprises" data-sync="clientName">
+                </div>
+                <div class="form-group">
+                    <label>Client Address</label>
+                    <textarea id="clientDetails" rows="2" placeholder="456 Gotham Way" data-sync="clientDetails"></textarea>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>Invoice Meta</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Invoice Number</label>
+                        <input type="text" id="invoiceNo" data-sync="invoiceNo">
+                    </div>
+                    <div class="form-group">
+                        <label>Tax Rate (%)</label>
+                        <input type="number" id="taxRate" min="0" step="0.1" data-sync="taxRate">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Issue Date</label>
+                        <input type="date" id="issueDate" data-sync="issueDate">
+                    </div>
+                    <div class="form-group">
+                        <label>Due Date</label>
+                        <input type="date" id="dueDate" data-sync="dueDate">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>Line Items</h3>
+                <div id="itemsContainer">
+                    </div>
+                <button class="btn btn-outline btn-full" id="addItemBtn">+ Add Item</button>
+            </div>
+        </aside>
+
+        <main class="preview-panel">
+            <div class="invoice-paper" id="invoicePreview">
+                <div class="inv-header">
+                    <div class="inv-logo-container">
+                        <img id="prevLogo" src="" alt="Business Logo" style="display: none;">
+                        <h1 id="prevBusinessName" class="inv-business-name">Business Name</h1>
+                        <p id="prevBusinessDetails" class="inv-meta">Business Details</p>
+                    </div>
+                    <div class="inv-title-container">
+                        <h2 class="inv-title">INVOICE</h2>
+                        <p class="inv-meta"># <span id="prevInvoiceNo">INV-001</span></p>
+                    </div>
+                </div>
+
+                <div class="inv-details">
+                    <div class="inv-bill-to">
+                        <h3>Billed To</h3>
+                        <p id="prevClientName" class="strong">Client Name</p>
+                        <p id="prevClientDetails" class="inv-meta">Client Address</p>
+                    </div>
+                    <div class="inv-dates">
+                        <div class="date-row">
+                            <span>Issue Date</span>
+                            <strong id="prevIssueDate">-</strong>
+                        </div>
+                        <div class="date-row">
+                            <span>Due Date</span>
+                            <strong id="prevDueDate">-</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <table class="inv-table">
+                    <thead>
+                        <tr>
+                            <th style="text-align: left;">Description</th>
+                            <th style="text-align: center; width: 80px;">Qty</th>
+                            <th style="text-align: right; width: 120px;">Unit Price</th>
+                            <th style="text-align: right; width: 120px;">Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody id="prevItemsBody">
+                        </tbody>
+                </table>
+
+                <div class="inv-totals">
+                    <div class="total-row">
+                        <span>Subtotal</span>
+                        <span id="prevSubtotal">$0.00</span>
+                    </div>
+                    <div class="total-row">
+                        <span>Tax (<span id="prevTaxRate">0</span>%)</span>
+                        <span id="prevTaxAmount">$0.00</span>
+                    </div>
+                    <div class="total-row grand-total">
+                        <span>Total Due</span>
+                        <span id="prevTotal">$0.00</span>
+                    </div>
+                </div>
+
+                <div class="inv-footer">
+                    <p>Thank you for your business!</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
